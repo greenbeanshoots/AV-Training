@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f1" />
+    <meta name="description" content="A visual field guide for worship audio teams." />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>AV Knowledge | Worship audio field guide</title>
+    <style>
+      :root {
+        --bg: #f4f6f1;
+        --surface: #fff;
+        --ink: #17312f;
+        --slate: #66736f;
+        --line: #dfe5df;
+        --navy: #173a3a;
+        --mint: #bfe5d2;
+        --sky: #cfe2f2;
+        --iris: #ddd7ef;
+        --amber: #ead99d;
+        --success: #3e8167;
+        --scene: #edf3ed;
+      }
+      :root[data-theme="dark"] {
+        --bg: #14201f;
+        --surface: #1b2b29;
+        --ink: #edf5f1;
+        --slate: #afbbb6;
+        --line: #31443f;
+        --navy: #d9e9e3;
+        --success: #9dcab6;
+        --scene: #20332f;
+      }
+      * { box-sizing: border-box; }
+      html { min-width: 320px; scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, "Segoe UI", sans-serif; }
+      button, input { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; text-decoration: none; }
+      button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid rgba(78,129,116,.38); outline-offset: 3px; }
+      .app { min-height: 100vh; }
+      .header, .main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      .header { min-height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 850; }
+      .wordmark { border: 0; background: transparent; color: inherit; padding: 0; cursor: pointer; }
+      .wordmark-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: var(--surface); }
+      .header-nav { display: flex; align-items: center; gap: 20px; color: var(--slate); font-size: 13px; font-weight: 750; }
+      .header-nav a:hover { color: var(--ink); }
+      .icon-button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+      .main { padding: 64px 0 42px; }
+      .intro { max-width: 760px; margin-bottom: 54px; }
+      .eyebrow { margin: 0 0 12px; color: var(--success); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+      .intro h1 { margin: 0 0 18px; max-width: 760px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 7vw, 88px); line-height: .96; letter-spacing: -.055em; }
+      .intro h1 em { color: var(--success); font-weight: 500; }
+      .intro p { max-width: 570px; margin: 0; color: var(--slate); font-size: 18px; line-height: 1.55; }
+      .grid { display: grid; grid-template-columns: repeat(3, 322px); justify-content: space-between; gap: 14px; }
+      .tile { position: relative; width: 322px; height: 190px; overflow: hidden; border: 1px solid rgba(34,58,53,.08); border-radius: 22px; text-align: left; cursor: pointer; box-shadow: 0 7px 20px rgba(35,54,49,.04); transition: transform .18s ease, box-shadow .18s ease; }
+      .tile:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(35,54,49,.12); }
+      .tile.mint { background: #dcecdf; }
+      .tile.sky { background: #ddeaf4; }
+      .tile.iris { background: #e8e3f1; }
+      .tile.amber { background: #efe7c9; }
+      :root[data-theme="dark"] .tile { filter: saturate(.72) brightness(.78); color: #17312f; }
+      .number { position: absolute; top: 18px; right: 18px; color: rgba(23,49,47,.45); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+      .mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; }
+      .mark svg { width: 21px; height: 21px; }
+      .mark.mint { background: #afd4bf; color: #285c4d; }
+      .mark.sky { background: #b8d3e7; color: #315d7a; }
+      .mark.iris { background: #cbc2df; color: #594d79; }
+      .mark.amber { background: #dcca91; color: #716126; }
+      .block .mark { position: absolute; left: 24px; top: 24px; }
+      .block-copy { position: absolute; left: 24px; right: 56px; bottom: 22px; display: grid; gap: 7px; }
+      .block-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: -.025em; }
+      .block-copy small { max-width: 220px; color: rgba(23,49,47,.68); font-size: 12px; line-height: 1.45; }
+      .arrow { position: absolute; right: 22px; bottom: 24px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(23,49,47,.16); border-radius: 50%; }
+      .footer-note { display: flex; align-items: center; gap: 9px; margin-top: 34px; color: var(--slate); font-size: 12px; }
+      .back { display: inline-flex; align-items: center; gap: 7px; margin: 38px 0 26px; padding: 0; border: 0; background: transparent; color: var(--slate); cursor: pointer; font-size: 13px; font-weight: 800; }
+      .back:hover { color: var(--ink); }
+      .block-heading { display: flex; align-items: center; gap: 18px; }
+      .block-heading .mark { width: 54px; height: 54px; }
+      .block-heading h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 6vw, 68px); line-height: 1; letter-spacing: -.045em; }
+      .block-heading .eyebrow { margin-bottom: 8px; }
+      .block-copy-top { margin: 18px 0 38px 72px; color: var(--slate); font-size: 17px; }
+      .clip { border: 0; background: var(--surface); color: var(--ink); }
+      .clip.mint { background: #edf4ed; }
+      .clip.sky { background: #edf3f7; }
+      .clip.iris { background: #f1edf6; }
+      .clip.amber { background: #f5f0dc; }
+      .mini-art { position: absolute; inset: 0 0 auto; height: 118px; }
+      .mini-person { position: absolute; left: 38px; top: 31px; width: 42px; height: 58px; border-radius: 21px 21px 12px 12px; background: #78a393; }
+      .mini-person::before { content: ""; position: absolute; left: 9px; top: -21px; width: 24px; height: 24px; border-radius: 50%; background: #78a393; }
+      .mini-card { position: absolute; left: 124px; top: 28px; width: 88px; height: 72px; display: grid; align-content: center; gap: 7px; padding: 15px; border: 1px solid rgba(44,79,70,.12); border-radius: 16px; background: #fff; }
+      .mini-card i { height: 5px; border-radius: 4px; background: #c7d9d1; }
+      .mini-card i:last-child { width: 65%; }
+      .mini-result { position: absolute; right: 34px; top: 40px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: #bfe5d2; color: #2f735e; }
+      .clip-copy { position: absolute; left: 18px; right: 18px; bottom: 17px; display: flex; align-items: end; justify-content: space-between; gap: 10px; }
+      .clip-copy strong { max-width: 200px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+      .clip-copy small { display: inline-flex; align-items: center; color: #66736f; font-size: 10px; white-space: nowrap; }
+      .overlay { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(20,32,31,.72); backdrop-filter: blur(10px); }
+      .overlay[hidden] { display: none; }
+      .player { width: min(1180px, 100%); max-height: calc(100vh - 48px); overflow: auto; border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(0,0,0,.22); }
+      .player-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; padding: 0 24px 18px; }
+      .stage { min-width: 0; }
+      .art { width: 100%; display: block; border-radius: 18px; background: var(--scene); }
+      .caption { min-height: 84px; display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; }
+      .caption strong { font-family: Georgia, "Times New Roman", serif; font-size: 23px; line-height: 1.08; }
+      .caption span { color: var(--slate); font-size: 13px; line-height: 1.5; }
+      .aside { align-self: stretch; padding: 28px 24px; border-radius: 18px; background: var(--navy); color: var(--surface); }
+      :root[data-theme="dark"] .aside { color: #17312f; }
+      .aside h2 { margin: 8px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.02; }
+      .aside p { opacity: .78; font-size: 13px; line-height: 1.6; }
+      .controls { min-height: 64px; display: grid; grid-template-columns: 44px 1fr 76px; align-items: center; gap: 12px; padding: 10px 24px; border-top: 1px solid var(--line); color: var(--slate); font-size: 11px; }
+      .play { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--navy); color: var(--surface); cursor: pointer; }
+      .scrubber { width: 100%; accent-color: var(--success); }
+      .docs { max-width: 850px; padding: 44px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 50px rgba(29,54,49,.10); }
+      .docs h1 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px,6vw,68px); line-height: 1; }
+      .docs .lead { max-width: 650px; color: var(--slate); line-height: 1.65; }
+      .doc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 34px; }
+      .doc-card { min-height: 116px; display: flex; align-items: flex-start; gap: 11px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--success); }
+      .doc-card span { display: grid; gap: 5px; color: var(--ink); }
+      .doc-card strong { font-size: 13px; }
+      .doc-card small { color: var(--slate); line-height: 1.35; }
+      @media (max-width:1060px) { .grid { grid-template-columns: repeat(2,322px); justify-content: center; } }
+      @media (max-width:760px) {
+        .header, .main { width: calc(100% - 28px); }
+        .header { min-height: 68px; }
+        .header-nav a { display: none; }
+        .main { padding-top: 42px; }
+        .intro { margin-bottom: 38px; }
+        .intro h1 { font-size: clamp(43px,14vw,62px); }
+        .intro p { font-size: 16px; }
+        .grid { grid-template-columns: 1fr; justify-items: center; }
+        .tile { width: min(322px,100%); }
+        .block-heading h1 { font-size: 42px; }
+        .block-copy-top { margin-left: 0; }
+        .overlay { padding: 8px; }
+        .player { max-height: calc(100vh - 16px); }
+        .player-grid { grid-template-columns: 1fr; }
+        .aside { display: none; }
+        .caption { grid-template-columns: 1fr; gap: 4px; padding: 10px 2px; }
+        .caption strong { font-size: 18px; }
+        .controls { grid-template-columns: 44px 1fr 58px; }
+        .docs { padding: 24px 18px; }
+        .doc-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app"></div>
+    <script>
+      const icons = {
+        cable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h6v10H4zM14 7h6v10h-6zM10 12h4M7 7V4M17 17v3"/></svg>',
+        sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6"/></svg>',
+        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-4 2-6 6-6s6 2 6 6M16 5c3 0 5 2 5 5M16 13c3 0 5 2 5 5"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-5"/></svg>',
+        volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5l-5 4H3v6h3l5 4zM15 9c2 2 2 4 0 6M18 6c4 3 4 9 0 12"/></svg>',
+        moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15a8 8 0 01-11-11 9 9 0 1011 11z"/></svg>',
+        sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+        arrow: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+        back: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+        check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>',
+        play: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+        pause: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+        book: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a4 4 0 014 4v12H8a4 4 0 00-4-4zM20 4h-6a4 4 0 00-4 4v12h6a4 4 0 014-4z"/></svg>'
+      };
+      const blocks = [
+        { id:'prepare', name:'Prepare the room', icon:'cable', tone:'mint', text:'Arrive calm and make the stage ready.', clips:[
+          {id:'clear-the-stage',title:'Clear the stage',duration:24,head:'A clear stage protects everyone',say:'First, look for trip hazards and blocked exits. A clear stage makes every next step safer.'},
+          {id:'check-the-system',title:'Check the system',duration:24,head:'Confirm the system is ready',say:'Check the console, stage box, amplifiers, and speakers. Know the system state before soundcheck.'},
+          {id:'match-every-input',title:'Match every input',duration:26,head:'Labels should match real sources',say:'Compare channel labels with microphones and instruments. Correct labels help you move faster.'}
+        ]},
+        { id:'listen', name:'Listen and balance', icon:'sliders', tone:'sky', text:'Build a useful mix from small, audible changes.', clips:[
+          {id:'set-healthy-gain',title:'Set healthy gain',duration:28,head:'Leave room for the loudest moment',say:'Ask for realistic volume, then set gain with headroom. Do not chase a loud meter.'},
+          {id:'balance-the-band',title:'Balance the band',duration:28,head:'Listen with the whole band',say:'Do not judge one channel alone. Listen for weight, space, and which part belongs forward.'},
+          {id:'protect-the-words',title:'Protect the words',duration:26,head:'The message should stay clear',say:'Listen for the words. Make only small changes before checking the next note or phrase.'}
+        ]},
+        { id:'serve', name:'Serve the service', icon:'users', tone:'iris', text:'Stay present and respond without rushing.', clips:[
+          {id:'follow-the-cues',title:'Follow the cues',duration:24,head:'Anticipate the next transition',say:'Keep the plan visible. Watch for entrances, transitions, and the next person at the mic.'},
+          {id:'watch-the-levels',title:'Watch the levels',duration:26,head:'Watch without chasing every movement',say:'Watch for clipping and feedback. Make calm corrections that support the music.'},
+          {id:'stay-in-control',title:'Stay in control',duration:24,head:'You decide what happens next',say:'Use the room as feedback. Small adjustments come from you, not an automatic reaction.'}
+        ]},
+        { id:'handoff', name:'Close and hand off', icon:'shield', tone:'amber', text:'Leave the room ready and the next team informed.', clips:[
+          {id:'save-useful-notes',title:'Save useful notes',duration:22,head:'Remember what the next team needs',say:'Record noisy channels, missing equipment, and useful changes. Keep the handoff specific.'},
+          {id:'power-down-safely',title:'Power down safely',duration:24,head:'Mute, then shut down in order',say:'Follow the local shutdown order. Mute and protect speakers before disconnecting equipment.'},
+          {id:'reset-the-room',title:'Reset the room',duration:22,head:'Leave the next setup ready',say:'Coil cables, return stands, and leave clear paths. A good reset is part of the job.'}
+        ]}
+      ];
+      const clipMap = new Map(blocks.flatMap(block => block.clips.map(clip => [clip.id,{block,clip}])));
+      const app = document.getElementById('app');
+      const savedTheme = localStorage.getItem('gb-map-theme') || 'light';
+      document.documentElement.dataset.theme = savedTheme;
+
+      function setHash(value) {
+        history.replaceState(null,'',`${location.pathname}${location.search}${value ? '#'+value : ''}`);
+        render();
+      }
+      function header() {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        return `<header class="header"><button class="wordmark" type="button" onclick="setHash('')"><span class="wordmark-mark">${icons.volume}</span><span>AV knowledge</span></button><nav class="header-nav" aria-label="Main navigation"><button class="back" type="button" onclick="setHash('documentation')" style="margin:0">Documentation</button><button class="icon-button" type="button" onclick="toggleTheme()" aria-label="Toggle theme">${dark ? icons.sun : icons.moon}</button></nav></header>`;
+      }
+      function toggleTheme() {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem('gb-map-theme',theme);
+        render();
+      }
+      function mapView() {
+        return `<main class="main"><section class="intro"><p class="eyebrow">A field guide for worship audio</p><h1>Know what to do.<br><em>Learn what to listen for.</em></h1><p>Short visual guides for preparing, mixing, serving, and handing off the room.</p></section><div class="grid">${blocks.map((block,index)=>`<button class="tile block ${block.tone}" type="button" onclick="setHash('${block.id}')"><span class="number">0${index+1}</span><span class="mark ${block.tone}">${icons[block.icon]}</span><span class="block-copy"><strong>${block.name}</strong><small>${block.text}</small></span><span class="arrow">${icons.arrow}</span></button>`).join('')}</div><div class="footer-note">${icons.sliders}<span>Every guide shows one idea. Take one step, listen, then decide.</span></div></main>`;
+      }
+      function blockView(block) {
+        return `<main class="main"><button class="back" type="button" onclick="setHash('')">${icons.back} All blocks</button><div class="block-heading"><span class="mark ${block.tone}">${icons[block.icon]}</span><div><p class="eyebrow">Knowledge block</p><h1>${block.name}</h1></div></div><p class="block-copy-top">${block.text}</p><div class="grid">${block.clips.map((clip,index)=>`<button class="tile clip ${block.tone}" type="button" onclick="openClip('${clip.id}')"><span class="number">0${index+1}</span><span class="mini-art"><i class="mini-person"></i><i class="mini-card"><i></i><i></i><i></i></i><i class="mini-result">${icons.check}</i></span><span class="clip-copy"><strong>${clip.title}</strong><small>${clip.duration} seconds ${icons.arrow}</small></span></button>`).join('')}</div></main>`;
+      }
+      function docsView() {
+        return `<main class="main"><button class="back" type="button" onclick="setHash('')">${icons.back} Back to map</button><section class="docs"><p class="eyebrow">Source guidance</p><h1>Keep the room clear, calm, and ready.</h1><p class="lead">These guides summarize the operating habits in the AV knowledge base. Use the local SOP as the source of truth for procedure.</p><div class="doc-grid"><div class="doc-card">${icons.book}<span><strong>Rehearsal SOP</strong><small>Prepare for source dynamics</small></span></div><div class="doc-card">${icons.book}<span><strong>Sunday service SOP</strong><small>Guide the main worship mix</small></span></div><div class="doc-card">${icons.book}<span><strong>Checklist template</strong><small>Draft a reviewed procedure</small></span></div></div></section></main>`;
+      }
+      function art(progress) {
+        const moved = progress > .32 ? 90 : 72;
+        const ready = progress > .72;
+        return `<svg class="art" viewBox="0 0 640 360" role="img" aria-label="A person and a result card"><rect width="640" height="360" rx="22" fill="var(--scene)"/><path d="M52 300H588" stroke="var(--line)" stroke-width="2"/><g transform="translate(${moved} 0)"><circle cx="82" cy="112" r="28" fill="#78a393"/><path d="M43 220c4-52 24-76 39-76s35 24 39 76" fill="#78a393"/><path d="M82 144v67M57 177l25 34 28-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(245 118)"><rect width="150" height="112" rx="22" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><circle cx="75" cy="51" r="29" fill="#d9eee5"/><path d="M61 51h28M75 37v28" stroke="#4d8174" stroke-width="7" stroke-linecap="round"/><rect x="24" y="90" width="102" height="8" rx="4" fill="var(--line)"/></g><g transform="translate(462 120)"><rect width="130" height="112" rx="22" fill="${ready ? '#bfe5d2' : '#173a3a'}"/>${ready ? '<circle cx="65" cy="48" r="28" fill="#fff"/><path d="M52 48l9 9 18-21" fill="none" stroke="#3e8167" stroke-width="7" stroke-linecap="round"/><text x="65" y="93" text-anchor="middle" fill="#173f3d" font-size="17" font-weight="800">Ready</text>' : '<rect x="28" y="26" width="74" height="12" rx="6" fill="#fff" opacity=".9"/><rect x="28" y="50" width="52" height="12" rx="6" fill="#fff" opacity=".55"/><rect x="28" y="74" width="62" height="12" rx="6" fill="#fff" opacity=".72"/>'}</g></svg>`;
+      }
+      let playerTimer = null;
+      let playerClip = null;
+      let playerTime = 0;
+      let playerPlaying = false;
+      function openClip(id) {
+        const found = clipMap.get(id);
+        if (!found) return;
+        playerClip = found.clip;
+        playerTime = 0;
+        playerPlaying = true;
+        setHash(id);
+        showPlayer();
+        startPlayer();
+      }
+      function showPlayer() {
+        let overlay = document.getElementById('overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'overlay';
+          overlay.className = 'overlay';
+          overlay.innerHTML = `<div class="player" role="dialog" aria-modal="true" aria-label="Clip player"><button class="back" type="button" onclick="closePlayer()">${icons.back} Back to map</button><div class="player-grid"><section class="stage"><div id="art"></div><div class="caption" id="caption"></div></section><aside class="aside" id="aside"></aside></div><div class="controls"><button class="play" id="playButton" type="button" onclick="togglePlayer()" aria-label="Pause"></button><input class="scrubber" id="scrubber" type="range" min="0" max="1" step=".01" value="0" aria-label="Clip position"><span id="time"></span></div></div>`;
+          app.appendChild(overlay);
+          document.getElementById('scrubber').addEventListener('input',event=>{ playerTime = Number(event.target.value)*playerClip.duration; updatePlayer(); });
+        }
+        overlay.hidden = false;
+        updatePlayer();
+        overlay.querySelector('.back').focus();
+      }
+      function closePlayer() {
+        stopPlayer();
+        playerClip = null;
+        const overlay = document.getElementById('overlay');
+        if (overlay) overlay.hidden = true;
+        const entry = clipMap.get(location.hash.slice(1));
+        setHash(entry ? entry.block.id : '');
+      }
+      function togglePlayer() {
+        playerPlaying = !playerPlaying;
+        if (playerPlaying) startPlayer(); else stopPlayer();
+        updatePlayer();
+      }
+      function startPlayer() {
+        stopPlayer();
+        let last = performance.now();
+        playerTimer = requestAnimationFrame(function tick(now) {
+          if (!playerPlaying) return;
+          playerTime += (now-last)/1000;
+          last=now;
+          if (playerTime >= playerClip.duration) { playerTime=playerClip.duration; playerPlaying=false; }
+          updatePlayer();
+          if (playerPlaying) playerTimer=requestAnimationFrame(tick);
+        });
+      }
+      function stopPlayer() { if (playerTimer) cancelAnimationFrame(playerTimer); playerTimer=null; }
+      function updatePlayer() {
+        if (!playerClip) return;
+        const progress = playerTime/playerClip.duration;
+        document.getElementById('art').innerHTML=art(progress);
+        document.getElementById('caption').innerHTML=`<strong>${playerClip.head}</strong><span>${playerClip.say}</span>`;
+        document.getElementById('aside').innerHTML=`<p class="eyebrow">One idea · ${playerClip.duration} seconds</p><h2>${playerClip.title}</h2><p>${playerClip.say}</p>`;
+        document.getElementById('playButton').innerHTML=playerPlaying?icons.pause:icons.play;
+        document.getElementById('playButton').setAttribute('aria-label',playerPlaying?'Pause':'Play');
+        document.getElementById('scrubber').value=progress;
+        document.getElementById('time').textContent=`${Math.floor(playerTime)} / ${playerClip.duration}s`;
+      }
+      function render() {
+        const id = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+        let body='';
+        if (id === 'documentation') body=docsView();
+        else if (clipMap.has(id)) body=blockView(clipMap.get(id).block);
+        else {
+          const block=blocks.find(item=>item.id===id);
+          body=block ? blockView(block) : mapView();
+        }
+        app.innerHTML=header()+body;
+        if (clipMap.has(id)) openPlayerFromHash(clipMap.get(id).clip);
+      }
+      function openPlayerFromHash(clip) {
+        playerClip=clip; playerTime=0; playerPlaying=true; showPlayer(); startPlayer();
+      }
+      window.toggleTheme=toggleTheme;
+      window.setHash=setHash;
+      window.openClip=openClip;
+      window.closePlayer=closePlayer;
+      window.togglePlayer=togglePlayer;
+      addEventListener('hashchange',render);
+      addEventListener('keydown',event=>{
+        if (event.code==='Escape' && playerClip) closePlayer();
+        if (event.code==='Space' && playerClip) { event.preventDefault(); togglePlayer(); }
+      });
+      render();
+    </script>
+  </body>
+</html>
