@@ -2,6 +2,8 @@
 
 A static, Markdown-driven guide for the Sound, Projection, and Lights teams.
 
+**Live guide:** [https://greenbeanshoots.github.io/AV-Training/](https://greenbeanshoots.github.io/AV-Training/)
+
 ## Run locally
 
 The guide loads its Markdown files with `fetch`, so serve the project over HTTP instead of opening the HTML file directly. With Python 3 installed, run this from the project root:

@@ -77,15 +77,6 @@
       :root[data-theme="dark"] .section-heading h2 { color: var(--ink); }
       .section-heading p { margin: 0 0 4px; color: var(--slate); font-size: 13px; }
       .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .carousel-controls { display: flex; gap: 8px; }
-      .carousel-controls .icon-button:hover { border-color: var(--orange); color: var(--orange); }
-      .group-track { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 4px 18px; scroll-behavior: smooth; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; scrollbar-width: none; touch-action: pan-y pinch-zoom; }
-      .group-track::-webkit-scrollbar { display: none; }
-      .group-track .topic-card { flex: 0 0 min(340px, 82vw); min-height: 210px; scroll-snap-align: start; scroll-snap-stop: always; }
-      .carousel-dots { display: flex; justify-content: center; align-items: center; gap: 9px; padding: 0 0 4px; }
-      .carousel-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--slate); opacity: .38; cursor: pointer; transition: width .18s ease, opacity .18s ease, background-color .18s ease; }
-      .carousel-dot[aria-current="true"] { width: 24px; background: var(--orange); opacity: 1; }
-      .topic-carousel { max-width: 520px; }
       .topic-card { position: relative; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; padding: 26px; overflow: hidden; border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 8px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 5px 18px rgba(7,31,100,.055); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
       .app.home-page .topic-grid .topic-card { border: 1px solid rgba(255,255,255,.28); border-top: 2px solid var(--orange); border-radius: 16px; background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.08)); color: #fff; box-shadow: 0 14px 32px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.3); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
       .topic-card:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: var(--shadow); }
@@ -184,7 +175,6 @@
         .section-heading p { margin-top: 8px; }
         .topic-grid { grid-template-columns: 1fr; }
         .topic-card { min-height: 174px; padding: 22px; }
-        .group-track .topic-card { flex-basis: min(300px, calc(100vw - 64px)); }
         .topic-card strong { margin-top: 20px; }
         .guide-card { padding: 20px; }
       }
@@ -387,6 +377,11 @@
           : `<section class="guide-subsection"><h3>${escapeHtml(subsection.title)}</h3><div class="guide-blocks">${renderBlocks(subsection.blocks)}</div></section>`).join('');
         return `<article class="guide-card"><h2>${escapeHtml(item.title)}</h2><div class="guide-blocks">${renderBlocks(item.blocks)}</div>${details ? `<div class="detail-links">${details}</div>` : ''}</article>`;
       }
+      function renderProcedureAccordion(area, group, item) {
+        const detailLinks = item.subsections.map(subsection => `<button class="detail-link" type="button" onclick="setHash('${area.id}/${group.id}/${item.id}/${subsection.id}')"><span>${escapeHtml(subsection.title)}</span>${icons.arrow}</button>`).join('');
+        const content = `${item.blocks.length ? `<div class="guide-blocks">${renderBlocks(item.blocks)}</div>` : ''}${detailLinks ? `<div class="detail-links">${detailLinks}</div>` : ''}`;
+        return `<details class="guide-accordion"><summary><span class="accordion-title">${escapeHtml(item.title)}</span></summary><div class="accordion-content">${content}</div></details>`;
+      }
       function eqSectionIcon(subsection) {
         return ({
           'mix-levels': icons.levels,
@@ -418,21 +413,26 @@
         const icon = area.id === 'projection' ? icons.projection : area.id === 'lights' ? icons.lights : icons.volume;
         return `<button class="topic-card" type="button" onclick="setHash('${area.id}')"><span class="topic-number">0${index + 1}</span><span class="topic-icon">${icon}</span><strong>${escapeHtml(area.title)}</strong><small>${renderInline(area.description || '')}</small><span class="subtopic-count">${area.groups.length} subtopics</span><span class="topic-arrow">${icons.arrow}</span></button>`;
       }
-      function groupCard(area, group, index) {
+      function groupTopicCard(area, group, index) {
         return `<button class="topic-card" type="button" onclick="setHash('${area.id}/${group.id}')"><span class="topic-number">0${index + 1}</span><span class="topic-icon">${icons.book}</span><strong>${escapeHtml(group.title)}</strong><small>${renderInline(group.description || '')}</small><span class="subtopic-count">${group.items.length} procedures</span><span class="topic-arrow">${icons.arrow}</span></button>`;
       }
       function homeView() {
         return `<main class="main"><section class="hero"><p class="eyebrow">Hall 1 · AV training</p><h1>Sound.<br><em>Projection.<br>Lights.</em></h1><p>Choose an area to explore setup, service, and handoff guidance.</p></section><section aria-labelledby="topics-title"><div class="section-heading"><h2 id="topics-title">Choose an area</h2><p>Setup, operating, and handoff guidance for Hall 1.</p></div><div class="topic-grid">${guide.areas.map(topicCard).join('')}</div></section><div class="footer-note">${icons.volume}<span>Clear sound, clear visuals, and thoughtful lighting help everyone follow the service.</span></div></main>`;
       }
+      function groupIntroduction(group) {
+        return `${group.description ? `<p>${renderInline(group.description)}</p>` : ''}${renderBlocks(group.blocks)}`;
+      }
+      function groupProcedures(area, group) {
+        return group.id === 'sound-check-eq'
+          ? group.items.map(item => renderAccordionProcedure(area, group, item)).join('')
+          : group.items.map(item => renderProcedureAccordion(area, group, item)).join('');
+      }
       function areaView(area) {
-        const dots = area.groups.map((group, index) => `<button class="carousel-dot" type="button" aria-label="Show topic ${index + 1}: ${escapeHtml(group.title)}"${index === 0 ? ' aria-current="true"' : ''} onclick="scrollTopicTo(${index})"></button>`).join('');
-        return `<main class="main"><button class="back" type="button" onclick="setHash('')">${icons.back} All areas</button><p class="eyebrow">AV training area</p><h1 class="page-title">${escapeHtml(area.title)}</h1><div class="page-lead">${area.description ? `<p>${renderInline(area.description)}</p>` : ''}${renderBlocks(area.blocks)}</div><section class="topic-carousel" aria-label="${escapeHtml(area.title)} topics"><div class="section-heading"><h2>Explore topics</h2><div class="carousel-controls"><button class="icon-button" type="button" onclick="scrollTopics(-1)" aria-label="Scroll topics left">${icons.back}</button><button class="icon-button" type="button" onclick="scrollTopics(1)" aria-label="Scroll topics right">${icons.arrow}</button></div></div><div class="group-track" id="group-track">${area.groups.map(groupCard.bind(null, area)).join('')}</div><div class="carousel-dots" role="group" aria-label="Choose a topic">${dots}</div></section></main>`;
+        const topics = area.groups.map(groupTopicCard.bind(null, area)).join('');
+        return `<main class="main"><button class="back" type="button" onclick="setHash('')">${icons.back} All areas</button><p class="eyebrow">AV training area</p><h1 class="page-title">${escapeHtml(area.title)}</h1><div class="page-lead">${area.description ? `<p>${renderInline(area.description)}</p>` : ''}${renderBlocks(area.blocks)}</div><section aria-label="${escapeHtml(area.title)} topics"><div class="section-heading"><h2>Explore topics</h2></div><div class="topic-grid">${topics}</div></section></main>`;
       }
       function groupView(area, group) {
-        const procedures = group.id === 'sound-check-eq'
-          ? group.items.map(item => renderAccordionProcedure(area, group, item)).join('')
-          : group.items.map(item => renderProcedure(area, group, item)).join('');
-        return `<main class="main"><div class="guide-breadcrumb"><button type="button" onclick="setHash('${area.id}')">${escapeHtml(area.title)}</button>${icons.arrow}<span>${escapeHtml(group.title)}</span></div><p class="eyebrow">${escapeHtml(area.title)} procedures</p><h1 class="page-title">${escapeHtml(group.title)}</h1><div class="page-lead">${group.description ? `<p>${renderInline(group.description)}</p>` : ''}${renderBlocks(group.blocks)}</div><div class="guide-list">${procedures}</div></main>`;
+        return `<main class="main"><div class="guide-breadcrumb"><button type="button" onclick="setHash('${area.id}')">${escapeHtml(area.title)}</button>${icons.arrow}<span>${escapeHtml(group.title)}</span></div><p class="eyebrow">${escapeHtml(area.title)} procedures</p><h1 class="page-title">${escapeHtml(group.title)}</h1><div class="page-lead">${groupIntroduction(group)}</div><div class="guide-list">${groupProcedures(area, group)}</div></main>`;
       }
       function detailView(area, group, item, subsection) {
         return `<main class="main"><div class="guide-breadcrumb"><button type="button" onclick="setHash('${area.id}')">${escapeHtml(area.title)}</button>${icons.arrow}<button type="button" onclick="setHash('${area.id}/${group.id}')">${escapeHtml(group.title)}</button>${icons.arrow}<span>${escapeHtml(subsection.title)}</span></div><p class="eyebrow">${escapeHtml(item.title)}</p><h1 class="page-title">${escapeHtml(subsection.title)}</h1><article class="guide-card"><div class="guide-blocks">${renderBlocks(subsection.blocks)}</div></article></main>`;
@@ -442,80 +442,6 @@
       }
       function errorView() {
         return `<main class="main"><section class="error-card"><h1>Could not load the guide</h1><p>${escapeHtml(loadError.message)} Open this page from a local web server so it can read the files under <code>docs/</code>, then refresh.</p></section></main>`;
-      }
-      function activeTopicIndex(track) {
-        const cards = Array.from(track.children);
-        if (!cards.length) return 0;
-        const trackStyle = getComputedStyle(track);
-        const snapStart = track.getBoundingClientRect().left + track.clientLeft + parseFloat(trackStyle.paddingLeft);
-        return cards.reduce((active, card, index) => {
-          const distance = Math.abs(card.getBoundingClientRect().left - snapStart);
-          const activeDistance = Math.abs(cards[active].getBoundingClientRect().left - snapStart);
-          return distance < activeDistance ? index : active;
-        }, 0);
-      }
-      function updateCarouselDots(track) {
-        const active = activeTopicIndex(track);
-        track.parentElement.querySelectorAll('.carousel-dot').forEach((dot, index) => {
-          if (index === active) dot.setAttribute('aria-current', 'true');
-          else dot.removeAttribute('aria-current');
-        });
-      }
-      function scrollTopicTo(index) {
-        const track = document.getElementById('group-track');
-        if (!track) return;
-        const cards = Array.from(track.children);
-        const card = cards[Math.max(0, Math.min(index, cards.length - 1))];
-        if (!card) return;
-        const trackStyle = getComputedStyle(track);
-        const snapStart = track.getBoundingClientRect().left + track.clientLeft + parseFloat(trackStyle.paddingLeft);
-        track.scrollTo({
-          left: track.scrollLeft + card.getBoundingClientRect().left - snapStart,
-          behavior: 'smooth'
-        });
-      }
-      function scrollTopics(direction) {
-        const track = document.getElementById('group-track');
-        if (track) scrollTopicTo(activeTopicIndex(track) + direction);
-      }
-      function attachCarouselGestures(track) {
-        let touchStart = null;
-        let suppressClickUntil = 0;
-        let wheelLocked = false;
-        let wheelEndTimer = 0;
-        track.addEventListener('wheel', event => {
-          if (event.ctrlKey || !event.deltaX || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-          event.preventDefault();
-          if (!wheelLocked) {
-            wheelLocked = true;
-            scrollTopics(Math.sign(event.deltaX));
-          }
-          window.clearTimeout(wheelEndTimer);
-          wheelEndTimer = window.setTimeout(() => {
-            wheelLocked = false;
-            wheelEndTimer = 0;
-          }, 35);
-        }, { passive: false });
-        track.addEventListener('pointerdown', event => {
-          if (event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY };
-        }, { passive: true });
-        track.addEventListener('pointerup', event => {
-          if (!touchStart) return;
-          const deltaX = touchStart.x - event.clientX;
-          const deltaY = touchStart.y - event.clientY;
-          touchStart = null;
-          if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-          event.preventDefault();
-          suppressClickUntil = performance.now() + 400;
-          scrollTopics(Math.sign(deltaX));
-        });
-        track.addEventListener('pointercancel', () => { touchStart = null; });
-        track.addEventListener('click', event => {
-          if (performance.now() > suppressClickUntil) return;
-          event.preventDefault();
-          event.stopImmediatePropagation();
-          suppressClickUntil = 0;
-        }, true);
       }
       function render() {
         if (loadError) {
@@ -533,12 +459,6 @@
         const content = id === 'documentation' ? fullDocumentation() : subsection ? detailView(area, group, procedure, subsection) : group ? groupView(area, group) : area ? areaView(area) : homeView();
         app.classList.toggle('home-page', id === '');
         app.innerHTML = header() + content;
-        const track = document.getElementById('group-track');
-        if (track) {
-          track.addEventListener('scroll', () => updateCarouselDots(track), { passive: true });
-          attachCarouselGestures(track);
-          updateCarouselDots(track);
-        }
       }
       async function loadGuide() {
         try {
@@ -562,8 +482,6 @@
       }
       window.setHash = setHash;
       window.toggleTheme = toggleTheme;
-      window.scrollTopics = scrollTopics;
-      window.scrollTopicTo = scrollTopicTo;
       addEventListener('hashchange', render);
       loadGuide();
     </script>
