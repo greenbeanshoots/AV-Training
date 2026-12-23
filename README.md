@@ -36,13 +36,6 @@ Missing images show an in-page placeholder with the image name and the location 
 
 This repository builds and deploys with Jekyll through [`.github/workflows/static.yml`](./.github/workflows/static.yml). The workflow publishes the generated site and copies the original Markdown guides into the Pages artifact so the browser can load them.
 
-### One-time setup
-
-1. Push the workflow to the `main` branch on GitHub.
-2. Open the repository's **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab and select **Deploy Jekyll site to GitHub Pages**. If the run triggered by the push failed before Pages was enabled, choose **Run workflow** and select `main`.
-5. When the run completes, open the URL shown in the Pages deployment or under **Settings → Pages**. The project URL is usually `https://greenbeanshoots.github.io/AV-Training/`.
 
 ### Publish later updates
 
