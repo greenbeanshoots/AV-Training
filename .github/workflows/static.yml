@@ -34,6 +34,8 @@ jobs:
       - name: Preserve raw guide Markdown
         run: |
           mkdir -p _site/docs
+          sudo chmod -R u+rwX _site/docs
+          sudo chown -R "$(id -u):$(id -g)" _site/docs
           cp docs/*.md _site/docs/
 
       - name: Upload Pages artifact
